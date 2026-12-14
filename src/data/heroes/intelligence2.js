@@ -1,0 +1,103 @@
+import { A, hero } from './common.js';
+
+// ══════════════════ ИНТЕЛЛЕКТ · часть II ══════════════════
+export const INTELLIGENCE_B = [
+  hero({
+    id: 'darkpriest', name: 'Тёмный Жрец', title: 'Шёпот Бездны', attr: 'int',
+    roles: ['Support', 'Disabler'], melee: false, diff: 2,
+    stats: { str: 21, agi: 15, int: 29, sg: 2.0, ag: 1.5, ig: 3.0, dmg: 23, armor: 1.6, speed: 290, range: 6.4, bat: 1.75 },
+    palette: { skin: '#9a9a8a', primary: '#2a1f33', secondary: '#8a4a6a', metal: '#7a6a7a', cloth: '#161018', glow: '#d06aff', eye: '#ffb0ff' },
+    model: { body: 'robed', head: 'horns', weapon: 'staff', shoulders: 'bone', cape: 'void', horns: 'demon', scale: 1.02, aura: 'void' },
+    lore: 'Жрец, который молится не богам, а пустоте между ними. Пустота отвечает — и это худшее.',
+    abilities: [
+      A('Тёмный луч', 'nuke', { cd: [8, 7, 6, 5], mana: [80, 90, 100, 110], range: 8, dmg: [90, 140, 190, 240], effect: { healPct: 0.3 }, icon: 'darkbeam', color: '#c87aff', flavor: 'Луч тьмы высасывает жизнь и отдаёт её жрецу.' }),
+      A('Проклятие', 'nuke', { cd: [14, 13, 12, 11], mana: [100, 110, 120, 130], range: 8, dmg: [50, 80, 110, 140], effect: { hex: 1.6, slow: 0.2 }, icon: 'hex', color: '#a86aff', flavor: 'Враг забывает, как держать оружие и произносить слова.' }),
+      A('Тёмный пакт', 'buff', { cd: [18, 16, 14, 12], mana: [80, 90, 100, 110], buffDur: 7, buff: { spellAmp: 0.25, hpRegen: 8 }, icon: 'pact', color: '#b87aff', flavor: 'Он платит кровью за силу, но кровь возвращается.' }),
+      A('Жертва', 'nova', { ult: true, cd: [110, 95, 80], mana: [190, 260, 330], radius: 6.5, dmg: [300, 430, 560], heal: [80, 140, 200], effect: { silence: 2.5, slow: 0.2 }, icon: 'sacrifice', color: '#e0a0ff', flavor: 'Тьма забирает врагов и отдаёт силу союзникам.' }),
+    ],
+  }),
+  hero({
+    id: 'runemage', name: 'Рунический Маг', title: 'Хранитель Символов', attr: 'int',
+    roles: ['Midlaner', 'Nuker'], melee: false, diff: 3,
+    stats: { str: 19, agi: 15, int: 30, sg: 1.8, ag: 1.5, ig: 3.2, dmg: 23, armor: 1.2, speed: 290, range: 6.4, bat: 1.7 },
+    palette: { skin: '#c8b8a0', primary: '#2f3a4a', secondary: '#c8a0ff', metal: '#a8a090', cloth: '#181e26', glow: '#c8a0ff', eye: '#e8d0ff' },
+    model: { body: 'robed', head: 'mask', weapon: 'staff', shoulders: 'plates', cape: 'rune', horns: 'none', halo: true, scale: 1.0, aura: 'arcane' },
+    lore: 'Маг, нашедший алфавит, которым записаны законы мира. Он вырывает из него буквы одну за другой.',
+    abilities: [
+      A('Рунический взрыв', 'aoe', { cd: [9, 8, 7, 6], mana: [90, 100, 110, 120], range: 9, radius: 3.2, dmg: [90, 140, 190, 240], icon: 'rune', color: '#c8a0ff', flavor: 'Руна вспыхивает и разрывает пространство.' }),
+      A('Печать', 'trap', { cd: [14, 13, 12, 11], mana: [80, 90, 100, 110], range: 9, radius: 3, dmg: [150, 220, 290, 360], effect: { stun: 1.2 }, delay: 1.0, icon: 'trap', color: '#b888ff', flavor: 'Невидимая руна ждёт, пока враг наступит.' }),
+      A('Поток маны', 'heal', { cd: [20, 18, 16, 14], mana: [0, 0, 0, 0], heal: [60, 100, 140, 180], restoreMana: [120, 180, 240, 300], radius: 5, target: 'none', icon: 'mana', color: '#9ab8ff', flavor: 'Мана течёт от него к союзникам, как река.' }),
+      A('Великая руна', 'aoe', { ult: true, cd: [110, 95, 80], mana: [200, 280, 360], range: 14, radius: 8, dmg: [300, 440, 580], effect: { manaBurn: [100, 160, 220], silence: 1.5 }, icon: 'greatrune', color: '#d8b0ff', flavor: 'Он чертит руну, которая стирает ману и память.' }),
+    ],
+  }),
+  hero({
+    id: 'timelord', name: 'Повелитель Времени', title: 'Хранитель Часов', attr: 'int',
+    roles: ['Initiator', 'Midlaner'], melee: false, diff: 3,
+    stats: { str: 20, agi: 18, int: 29, sg: 1.9, ag: 1.8, ig: 3.0, dmg: 23, armor: 1.4, speed: 295, range: 6.6, bat: 1.7 },
+    palette: { skin: '#d0c8b8', primary: '#3a3a5a', secondary: '#e0c88a', metal: '#c8b890', cloth: '#1a1a2a', glow: '#a8d8ff', eye: '#e8f8ff' },
+    model: { body: 'robed', head: 'crown', weapon: 'staff', shoulders: 'none', cape: 'time', horns: 'none', halo: true, scale: 1.02, aura: 'time' },
+    lore: 'Он видел, как заканчивается мир, и это его не впечатлило. Теперь он развлекается, переставляя мгновения.',
+    abilities: [
+      A('Временной разлом', 'nuke', { cd: [8, 7, 6, 5], mana: [85, 95, 105, 115], range: 8, dmg: [80, 120, 160, 200], effect: { slow: 0.3, slowDur: 2.5 }, icon: 'clock', color: '#a8d8ff', flavor: 'Время вокруг цели замедляется до почти полной остановки.' }),
+      A('Замедление', 'aoe', { cd: [16, 14, 12, 10], mana: [100, 110, 120, 130], range: 9, radius: 4.5, dmg: [50, 75, 100, 125], effect: { slow: 0.45, slowDur: 3.5 }, icon: 'hourglass', color: '#b8e0ff', flavor: 'Песок в часах врагов застывает.' }),
+      A('Ускорение', 'buff', { cd: [17, 15, 13, 11], mana: [80, 90, 100, 110], buffDur: 7, buff: { moveSpeed: 0.4, attackSpeed: 45 }, icon: 'haste', color: '#c8e8ff', flavor: 'Для него время идёт вдвое быстрее.' }),
+      A('Остановка времени', 'nova', { ult: true, cd: [110, 95, 80], mana: [200, 270, 340], radius: 9, dmg: [250, 360, 470], effect: { stun: 2.2, slow: 0.3, slowDur: 3 }, icon: 'time', color: '#d8f0ff', flavor: 'Мир останавливается. Только он продолжает двигаться.' }),
+    ],
+  }),
+  hero({
+    id: 'swampwitch', name: 'Болотная Ведьма', title: 'Мать Трясины', attr: 'int',
+    roles: ['Support', 'Nuker'], melee: false, diff: 1,
+    stats: { str: 22, agi: 15, int: 27, sg: 2.2, ag: 1.5, ig: 2.8, dmg: 23, armor: 1.6, speed: 285, range: 6.2, bat: 1.75 },
+    palette: { skin: '#9aa86a', primary: '#2f3a2a', secondary: '#8ac85a', metal: '#7a8a6a', cloth: '#182018', glow: '#a8ff5a', eye: '#d8ff8a' },
+    model: { body: 'robed', head: 'hood', weapon: 'wand', shoulders: 'none', cape: 'moss', horns: 'none', scale: 1.0, aura: 'poison' },
+    lore: 'Ведьма, которую болото приняло как свою. Она слышит голоса утонувших и передаёт их врагам.',
+    abilities: [
+      A('Гнилая стрела', 'projectile', { cd: [8, 7, 6, 5], mana: [70, 80, 90, 100], range: 8.5, dmg: [80, 120, 160, 200], effect: { dot: [25, 35, 45, 55], dotDur: 3 }, icon: 'poison', color: '#b8e05a', speed: 16, flavor: 'Стрела из болотной кости сочится гноем.' }),
+      A('Топь', 'dot_area', { cd: [17, 15, 13, 11], mana: [100, 110, 120, 130], range: 8.5, radius: 5.5, duration: [5, 5.5, 6, 6.5], dmg: [30, 45, 60, 75], effect: { slow: 0.4 }, icon: 'swamp', color: '#9ac85a', flavor: 'Земля превращается в трясину, которая не отпускает.' }),
+      A('Ведьмин щит', 'buff', { cd: [18, 16, 14, 12], mana: [80, 90, 100, 110], shield: [110, 170, 230, 290], buffDur: 6, buff: { magicResist: 0.2 }, icon: 'shield', color: '#c0e080', flavor: 'Болото укрывает свою мать.' }),
+      A('Проклятие болота', 'aoe', { ult: true, cd: [100, 85, 70], mana: [170, 230, 290], range: 12, radius: 7, dmg: [250, 350, 450], effect: { stun: 1.5, dot: [30, 50, 70], dotDur: 4 }, icon: 'curse', color: '#b8ff6a', flavor: 'Все, кого коснулась трясина, слышат её зов.' }),
+    ],
+  }),
+  hero({
+    id: 'mechsage', name: 'Механический Мудрец', title: 'Мастер Шестерён', attr: 'int',
+    roles: ['Support', 'Offlaner'], melee: false, diff: 2,
+    stats: { str: 22, agi: 16, int: 28, sg: 2.2, ag: 1.6, ig: 2.9, dmg: 24, armor: 2.2, speed: 290, range: 6.0, bat: 1.7 },
+    palette: { skin: '#b0a88a', primary: '#5a4a2a', secondary: '#d8b45a', metal: '#a8a090', cloth: '#2a2418', glow: '#ffd86a', eye: '#ffe8a0' },
+    model: { body: 'mech', head: 'mech', weapon: 'wrench', shoulders: 'gears', cape: 'none', horns: 'none', scale: 1.06, aura: 'spark' },
+    lore: 'Мудрец, заменивший тело механизмами, чтобы пережить учеников. Ученики давно умерли, а он всё ещё чинит мир.',
+    abilities: [
+      A('Искровой заряд', 'nuke', { cd: [8, 7, 6, 5], mana: [80, 90, 100, 110], range: 8, dmg: [90, 140, 190, 240], icon: 'spark', color: '#ffd86a', flavor: 'Заряд электричества срывается с кончиков пальцев.' }),
+      A('Турель', 'summon', { cd: [24, 21, 18, 15], mana: [100, 110, 120, 130], summon: 'turret', count: [1, 1, 1, 1], duration: [25, 30, 35, 40], icon: 'turret', color: '#e0c070', flavor: 'Он собирает турель из обломков прямо на поле боя.' }),
+      A('Перегрев', 'buff', { cd: [17, 15, 13, 11], mana: [80, 90, 100, 110], buffDur: 7, buff: { attackSpeed: 65, armor: 4 }, icon: 'gear', color: '#ffd87a', flavor: 'Шестерни вращаются быстрее, чем должны.' }),
+      A('Орбитальный удар', 'meteor', { ult: true, cd: [110, 95, 80], mana: [200, 280, 360], range: 99, radius: 8, delay: 1.4, dmg: [300, 450, 600], global: true, icon: 'orbital', color: '#ffe0a0', flavor: 'С неба падает то, что он запустил много лет назад.' }),
+    ],
+  }),
+  hero({
+    id: 'soulcaller', name: 'Призыватель Душ', title: 'Собиратель Эха', attr: 'int',
+    roles: ['Support', 'Nuker'], melee: false, diff: 2,
+    stats: { str: 20, agi: 16, int: 29, sg: 2.0, ag: 1.6, ig: 3.0, dmg: 23, armor: 1.4, speed: 290, range: 6.4, bat: 1.75 },
+    palette: { skin: '#c8c0b0', primary: '#2f2a3a', secondary: '#a8c8e0', metal: '#9a98a8', cloth: '#18161e', glow: '#b8e0ff', eye: '#e0f8ff' },
+    model: { body: 'robed', head: 'mask', weapon: 'staff', shoulders: 'bone', cape: 'soul', horns: 'none', halo: true, scale: 1.0, aura: 'souls' },
+    lore: 'Он собирает последние вздохи умирающих в стеклянные сосуды. Каждый сосуд — чья-то история.',
+    abilities: [
+      A('Похищение души', 'nuke', { cd: [8, 7, 6, 5], mana: [80, 90, 100, 110], range: 8, dmg: [80, 120, 160, 200], effect: { healPct: 0.5 }, icon: 'soul', color: '#b8e0ff', flavor: 'Он забирает у врага часть души и вдыхает её.' }),
+      A('Цепи душ', 'aoe', { cd: [15, 14, 13, 12], mana: [90, 100, 110, 120], range: 8, radius: 4.2, dmg: [70, 100, 130, 160], effect: { root: 1.5, slow: 0.25, slowDur: 2 }, icon: 'chains', color: '#a8d8ff', flavor: 'Души павших удерживают живых.' }),
+      A('Духовный щит', 'shield', { cd: [16, 14, 12, 10], mana: [85, 95, 105, 115], range: 9, shield: [120, 180, 240, 300], duration: [5, 6, 7, 8], icon: 'shield', color: '#c8e8ff', flavor: 'Духи становятся стеной между союзником и смертью.' }),
+      A('Восход душ', 'summon', { ult: true, cd: [110, 95, 80], mana: [200, 280, 360], summon: 'spirit', count: [3, 4, 5], duration: [30, 35, 40], heal: [80, 140, 200], radius: 8, icon: 'souls', color: '#d8f0ff', flavor: 'Он отпускает все собранные души сразу.' }),
+    ],
+  }),
+  hero({
+    id: 'moonpriestess', name: 'Лунная Жрица', title: 'Свет Селены', attr: 'int',
+    roles: ['Support', 'Nuker'], melee: false, diff: 2,
+    stats: { str: 19, agi: 18, int: 29, sg: 1.8, ag: 1.8, ig: 3.0, dmg: 23, armor: 1.4, speed: 295, range: 6.6, bat: 1.7 },
+    palette: { skin: '#e0d4c8', primary: '#2f3a5a', secondary: '#e0e8f8', metal: '#c8d0e0', cloth: '#1a1e2a', glow: '#d0e0ff', eye: '#f0f4ff' },
+    model: { body: 'robed', head: 'circlet', weapon: 'staff', shoulders: 'none', cape: 'moon', horns: 'none', halo: true, scale: 1.0, aura: 'moon' },
+    lore: 'Жрица, говорящая с луной напрямую. Луна отвечает ей — правда, не всегда словами.',
+    abilities: [
+      A('Лунный свет', 'nuke', { cd: [7, 6, 5, 4], mana: [75, 85, 95, 105], range: 8, dmg: [90, 140, 190, 240], icon: 'moon', color: '#d8e4ff', flavor: 'Луч лунного света прожигает тьму.' }),
+      A('Благословение луны', 'heal', { cd: [16, 14, 12, 10], mana: [100, 110, 120, 130], heal: [100, 150, 200, 250], radius: 5.5, target: 'none', effect: { buff: { damage: 15 }, buffDur: 5 }, icon: 'blessing', color: '#e0e8ff', flavor: 'Луна благословляет всех, кто сражается рядом.' }),
+      A('Лунная тень', 'buff', { cd: [20, 17, 14, 11], mana: [70, 80, 90, 100], buff: { invis: true, moveSpeed: 0.15 }, buffDur: [4, 5, 6, 7], icon: 'shadow', color: '#c8d4ff', flavor: 'Она скрывается в лунной тени.' }),
+      A('Затмение луны', 'nova', { ult: true, cd: [105, 90, 75], mana: [190, 260, 330], radius: 9, dmg: [280, 420, 560], effect: { silence: 3, slow: 0.3, slowDur: 3 }, icon: 'eclipse', color: '#e8f0ff', flavor: 'Луна закрывает небо, и мир погружается в молчание.' }),
+    ],
+  }),
+];
